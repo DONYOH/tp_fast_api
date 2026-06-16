@@ -1,0 +1,35 @@
+name: Python Integration Continuous (CI)
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  test-and-validate:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout du code source
+      uses: actions/checkout@v4
+
+    - name: Configuration de Python 3.13
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+
+    - name: Installation des dépendances de l'API
+      run: |
+        python -m pip install --upgrade pip
+        if [ -f Partie_03/api_livres/requirements.txt ]; then pip install -r Partie_03/api_livres/requirements.txt; fi
+
+    - name: Exécution des tests du Module Bancaire (Partie 2)
+      run: |
+        cd Partie_02/module_bancaire
+        python -m pytest -v
+
+    - name: Exécution des tests de l'API Livres (Partie 3)
+      run: |
+        cd Partie_03/api_livres
+        python -m pytest -v
